@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مروان تكنولوجي | Marwan Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0e172a;
+      --panel-2: #15223c;
+      --border: #233558;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-2: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .brand h1 { font-size: 18px; font-weight: 800; }
+    .brand p { font-size: 11px; color: var(--accent-2); letter-spacing: 0.5px; }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-ghost {
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-success {
+      background: var(--success);
+      color: #041912;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .admin-banner {
+      margin-top: 14px;
+      background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero */
+    .hero {
+      margin: 16px 0;
+      background: linear-gradient(135deg, var(--panel-2) 0%, var(--panel) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 640px; }
+
+    /* Filters */
+    .filters-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 110px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04101d;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .hot-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .visual-box {
+      height: 110px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--panel-2), var(--bg));
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .visual-cap {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .visual-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card h3 { font-size: 16px; font-weight: 800; }
+    .specs { font-size: 12px; color: var(--muted); }
+
+    .cap-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cap-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .cap-btn.active {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price { font-size: 19px; font-weight: 800; color: var(--success); }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-actions .btn { flex: 1; justify-content: center; }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .color-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .color-box input[type="color"] {
+      width: 38px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04101d;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="brand-logo" id="logoMark">MT</div>
+        <div>
+          <h1 id="storeNameDisplay">مروان تكنولوجي</h1>
+          <p id="storeSubDisplay">MARWAN TECHNOLOGY • وحدات تخزين أصلية</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن كارت ميموري، فلاشة، ماركة أو سعة..." />
+      </div>
+
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="adminModeBar"></div>
+
+    <section class="hero">
+      <div>
+        <h2 id="heroTitle">كروت ميموري وفلاشات أصلية بسرعات عالية</h2>
+        <p id="heroDesc">تسوق مباشرة بدون تسجيل دخول إجباري مع شحن سريع لجميع المحافظات وضمان استبدال على المنتجات الأصلية.</p>
+      </div>
+      <div>
+        <button class="btn btn-success" onclick="filterHotDeals()">🔥 عروض التخزين السريعة</button>
+      </div>
+    </section>
+
+    <section class="filters-card">
+      <div class="filter-row" id="categoryFilters">
+        <span class="filter-label">نوع المنتج:</span>
+      </div>
+      <div class="filter-row" id="capacityFilters">
+        <span class="filter-label">السعة التخزينية:</span>
+      </div>
+      <div class="filter-row" id="brandFilters">
+        <span class="filter-label">الماركة:</span>
+      </div>
+    </section>
+
+    <section class="grid" id="productsGrid"></section>
+  </main>
+
+  <footer>
+    <div class="container" id="footerInfo">
+      مروان تكنولوجي — جميع الحقوق محفوظة • تواصل وطلب مباشر بدون قيود
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات وإتمام الطلب (بدون تسجيل إجباري)</h3>
+        <button class="btn btn-ghost" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div id="cartSummary" style="margin: 14px 0; font-weight: 700;"></div>
+
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>الاسم بالكامل *</label>
+            <input type="text" id="custName" required placeholder="مثال: أحمد محمود" />
+          </div>
+          <div class="field">
+            <label>رقم الهاتف / واتساب *</label>
+            <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label>العنوان / المحافظة *</label>
+            <input type="text" id="custAddress" required placeholder="المدينة - الحي - الشارع" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <input type="text" id="custNotes" placeholder="مثال: التوصيل بعد الساعة 5 مساءً" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-success">تأكيد الطلب وتسجيله</button>
+          <button type="button" class="btn btn-primary" onclick="sendOrderWhatsApp()">إرسال الطلب عبر واتساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Optional Account / Admin Login Modal -->
+  <div class="overlay" id="accountModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>حسابي / دخول الأدمن (اختياري)</h3>
+        <button class="btn btn-ghost" onclick="closeModal('accountModal')">✕</button>
+      </div>
+
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        التسجيل اختياري تماماً للزوار. إذا كنت صاحب المتجر (الأدمن)، سجل دخولك هنا لإظهار أزرار التعديل وإضافة المنتجات وتغيير الألوان وإعدادات البيانات.
+      </p>
+
+      <div id="adminLoginBox" style="background:var(--panel-2); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:16px;">
+        <h4 style="margin-bottom:8px;">تسجيل دخول الأدمن (إظهار أدوات التعديل والألوان)</h4>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          البيانات الافتراضية المبدئية: اسم المستخدم <strong>admin</strong> وكلمة المرور <strong>1234</strong> (يمكنك تغييرهما فوراً بعد الدخول).
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم مستخدم الأدمن</label>
+            <input type="text" id="adminUserInput" placeholder="admin" />
+          </div>
+          <div class="field">
+            <label>كلمة مرور الأدمن</label>
+            <input type="password" id="adminPassInput" placeholder="••••" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="loginAdmin()">دخول كأدمن وتفعيل التعديل</button>
+      </div>
+
+      <h4 style="margin-bottom:8px;">بيانات عميل اختيارية (لتعبئة الشراء تلقائياً)</h4>
+      <div class="form-grid">
+        <div class="field">
+          <label>الاسم</label>
+          <input type="text" id="profName" placeholder="اسمك" />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="profPhone" placeholder="رقم الموبايل" />
+        </div>
+        <div class="field">
+          <label>العنوان الافتراضي</label>
+          <input type="text" id="profAddress" placeholder="عنوان التوصيل" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="saveOptionalProfile()">حفظ بياناتي</button>
+        <button class="btn btn-danger" onclick="clearOptionalProfile()">مسح البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin & Editor Modal (Only accessible when Admin is logged in) -->
+  <div class="overlay" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>لوحة تحكم الأدمن • تعديل المنتجات والألوان والبيانات</h3>
+        <button class="btn btn-ghost" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabProducts" onclick="switchAdminTab('tabProducts', this)">المنتجات والأسعار</button>
+        <button class="tab-btn" data-tab="tabColors" onclick="switchAdminTab('tabColors', this)">تعديل الألوان والمظهر</button>
+        <button class="tab-btn" data-tab="tabSettings" onclick="switchAdminTab('tabSettings', this)">بيانات المتجر وحساب الأدمن</button>
+        <button class="tab-btn" data-tab="tabOrders" onclick="switchAdminTab('tabOrders', this)">الطلبات (<span id="ordersCountBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="tabData" onclick="switchAdminTab('tabData', this)">تصدير / استيراد JSON</button>
+      </div>
+
+      <!-- Tab 1: Products -->
+      <div id="tabProducts">
+        <h4 style="margin-bottom:10px;">إضافة أو تعديل منتج</h4>
+        <form id="productForm" onsubmit="saveProduct(event)">
+          <input type="hidden" id="editProdId" />
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم المنتج *</label>
+              <input type="text" id="prodName" required placeholder="مثال: SanDisk Extreme MicroSD" />
+            </div>
+            <div class="field">
+              <label>الفئة *</label>
+              <select id="prodCategory">
+                <option value="كروت ميموري">كروت ميموري</option>
+                <option value="فلاشات USB">فلاشات USB</option>
+                <option value="فلاشات OTG">فلاشات OTG</option>
+                <option value="هاردات SSD">هاردات SSD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>الماركة *</label>
+              <input type="text" id="prodBrand" required placeholder="SanDisk / Kingston / Samsung / Lexar" />
+            </div>
+            <div class="field">
+              <label>المواصفات / السرعة</label>
+              <input type="text" id="prodSpecs" placeholder="U3 / V30 / 200MB/s" />
+            </div>
+            <div class="field">
+              <label>السعات والأسعار (مثال: 64GB:350,128GB:550)</label>
+              <input type="text" id="prodVariants" required placeholder="64GB:350, 128GB:550, 256GB:950" />
+            </div>
+            <div class="field">
+              <label>السعر قبل الخصم (اختياري)</label>
+              <input type="number" id="prodOldPrice" placeholder="مثال: 650" />
+            </div>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; margin-bottom:12px;">
+            <input type="checkbox" id="prodHot" /> ضمن العروض المميزة 🔥
+          </label>
+          <div style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-success">حفظ المنتج</button>
+            <button type="button" class="btn btn-ghost" onclick="resetProductForm()">تفريغ الحقول</button>
+          </div>
+        </form>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <!-- Tab 2: Colors & Theme -->
+      <div id="tabColors" style="display:none;">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          اختر الألوان التي تناسب هوية متجرك وسيتم تطبيقها فوراً وحفظها تلقائياً:
+        </p>
+        <div class="color-grid">
+          <div class="color-box">
+            <span>لون الخلفية العام</span>
+            <input type="color" id="colBg" oninput="previewColors()" />
+          </div>
+          <div class="color-box">
+            <span>لون الكروت واللوحات</span>
+            <input type="color" id="colPanel" oninput="previewColors()" />
+          </div>
+          <div class="color-box">
+            <span>اللون الأساسي (أزرار/تمييز)</span>
+            <input type="color" id="colAccent" oninput="previewColors()" />
+          </div>
+          <div class="color-box">
+            <span>لون ثانوي مضيء</span>
+            <input type="color" id="colAccent2" oninput="previewColors()" />
+          </div>
+          <div class="color-box">
+            <span>لون الأسعار / النجاح</span>
+            <input type="color" id="colSuccess" oninput="previewColors()" />
+          </div>
+          <div class="color-box">
+            <span>لون النصوص الأساسي</span>
+            <input type="color" id="colText" oninput="previewColors()" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveThemeColors()">حفظ الألوان</button>
+          <button class="btn btn-ghost" onclick="applyColorPreset('ocean')">أزرق تقني (افتراضي)</button>
+          <button class="btn btn-ghost" onclick="applyColorPreset('emerald')">أخضر زمردي</button>
+          <button class="btn btn-ghost" onclick="applyColorPreset('amber')">ذهبي داكن</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Store Settings & Admin Credentials -->
+      <div id="tabSettings" style="display:none;">
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم المتجر</label>
+            <input type="text" id="cfgStoreName" />
+          </div>
+          <div class="field">
+            <label>العنوان الفرعي</label>
+            <input type="text" id="cfgStoreSub" />
+          </div>
+          <div class="field">
+            <label>عنوان البانر الرئيسي</label>
+            <input type="text" id="cfgHeroTitle" />
+          </div>
+          <div class="field">
+            <label>رقم واتساب لاستقبال الطلبات (بالكود الدولي بدون +)</label>
+            <input type="text" id="cfgWhatsapp" placeholder="2010xxxxxxxx" />
+          </div>
+          <div class="field">
+            <label>سعر الشحن الافتراضي (ج.م)</label>
+            <input type="number" id="cfgShipping" />
+          </div>
+          <div class="field">
+            <label>حد الشحن المجاني (ج.م)</label>
+            <input type="number" id="cfgFreeShippingMin" />
+          </div>
+          <div class="field">
+            <label>اسم مستخدم الأدمن الجديد</label>
+            <input type="text" id="cfgAdminUser" />
+          </div>
+          <div class="field">
+            <label>كلمة مرور الأدمن الجديدة</label>
+            <input type="text" id="cfgAdminPass" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>وصف البانر الرئيسي</label>
+          <textarea id="cfgHeroDesc" rows="2"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="saveStoreSettings()">حفظ البيانات والإعدادات</button>
+      </div>
+
+      <!-- Tab 4: Orders -->
+      <div id="tabOrders" style="display:none;">
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <!-- Tab 5: Export / Import JSON -->
+      <div id="tabData" style="display:none;">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          صدّر بيانات المتجر بالكامل كملف JSON للاحتفاظ بنسخة احتياطية أو استيرادها على جهاز آخر، أو استعد الإعدادات الافتراضية.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-primary" onclick="exportStoreJSON()">تصدير بيانات المتجر (JSON)</button>
+          <label class="btn btn-ghost">
+            استيراد ملف JSON
+            <input type="file" accept=".json" style="display:none;" onchange="importStoreJSON(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="resetDefaultStore()">استعادة الافتراضي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'marwan_tech_store_v2';
+
+    const DEFAULT_COLORS = {
+      bg: '#070d19',
+      panel: '#0e172a',
+      panel2: '#15223c',
+      border: '#233558',
+      text: '#f1f5f9',
+      accent: '#0ea5e9',
+      accent2: '#38bdf8',
+      success: '#10b981'
+    };
+
+    const DEFAULT_STATE = {
+      adminAuth: {
+        username: 'admin',
+        password: '1234',
+        isLoggedIn: false
+      },
+      colors: { ...DEFAULT_COLORS },
+      settings: {
+        storeName: 'مروان تكنولوجي',
+        storeSub: 'MARWAN TECHNOLOGY • وحدات تخزين أصلية',
+        heroTitle: 'كروت ميموري وفلاشات أصلية بسرعات عالية',
+        heroDesc: 'تسوق مباشرة بدون تسجيل دخول إجباري مع شحن سريع لجميع المحافظات وضمان استبدال على المنتجات الأصلية.',
+        whatsapp: '201000000000',
+        shippingCost: 60,
+        freeShippingMin: 1500
+      },
+      products: [
+        {
+          id: 'p1',
+          name: 'SanDisk Extreme PRO MicroSDXC',
+          category: 'كروت ميموري',
+          brand: 'SanDisk',
+          specs: 'U3 / V30 / A2 • سرعة قراءة حتى 200MB/s',
+          variants: [
+            { cap: '64GB', price: 380 },
+            { cap: '128GB', price: 620 },
+            { cap: '256GB', price: 1050 },
+            { cap: '512GB', price: 1950 }
+          ],
+          oldPrice: 1200,
+          hot: true
+        },
+        {
+          id: 'p2',
+          name: 'Samsung EVO Select MicroSD',
+          category: 'كروت ميموري',
+          brand: 'Samsung',
+          specs: 'U3 / 4K UHD • سرعة قراءة حتى 160MB/s',
+          variants: [
+            { cap: '64GB', price: 320 },
+            { cap: '128GB', price: 510 },
+            { cap: '256GB', price: 890 },
+            { cap: '512GB', price: 1680 }
+          ],
+          oldPrice: null,
+          hot: false
+        },
+        {
+          id: 'p3',
+          name: 'Kingston DataTraveler Exodia USB 3.2',
+          category: 'فلاشات USB',
+          brand: 'Kingston',
+          specs: 'USB 3.2 Gen 1 • تصميم عملي بحلقة مفاتيح',
+          variants: [
+            { cap: '32GB', price: 170 },
+            { cap: '64GB', price: 240 },
+            { cap: '128GB', price: 390 },
+            { cap: '256GB', price: 690 }
+          ],
+          oldPrice: null,
+          hot: false
+        },
+        {
+          id: 'p4',
+          name: 'SanDisk Ultra Dual Drive Luxe USB-C & Type-A',
+          category: 'فلاشات OTG',
+          brand: 'SanDisk',
+          specs: 'معدنية مزدوجة للهواتف واللابتوب • سرعة حتى 150MB/s',
+          variants: [
+            { cap: '64GB', price: 390 },
+            { cap: '128GB', price: 590 },
+            { cap: '256GB', price: 980 },
+            { cap: '512GB', price: 1790 }
+          ],
+          oldPrice: 1150,
+          hot: true
+        },
+        {
+          id: 'p5',
+          name: 'Lexar JumpDrive Dual Drive Type-C',
+          category: 'فلاشات OTG',
+          brand: 'Lexar',
+          specs: 'نقل سريع للملفات والصور بين الهاتف والكمبيوتر',
+          variants: [
+            { cap: '64GB', price: 360 },
+            { cap: '128GB', price: 560 },
+            { cap: '256GB', price: 920 }
+          ],
+          oldPrice: null,
+          hot: false
+        },
+        {
+          id: 'p6',
+          name: 'Samsung T7 Portable SSD',
+          category: 'هاردات SSD',
+          brand: 'Samsung',
+          specs: 'USB 3.2 Gen 2 • سرعة قراءة حتى 1050MB/s',
+          variants: [
+            { cap: '512GB', price: 3450 },
+            { cap: '1TB', price: 5600 }
+          ],
+          oldPrice: 6100,
+          hot: true
+        }
+      ],
+      cart: [],
+      orders: [],
+      optionalProfile: { name: '', phone: '', address: '' }
+    };
+
+    let state = loadState();
+    let filters = {
+      category: 'الكل',
+      capacity: 'الكل',
+      brand: 'الكل',
+      hotOnly: false,
+      search: ''
+    };
+    let selectedVariants = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          adminAuth: { ...DEFAULT_STATE.adminAuth, ...(parsed.adminAuth || {}) },
+          colors: { ...DEFAULT_STATE.colors, ...(parsed.colors || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isAdmin() {
+      return Boolean(state.adminAuth && state.adminAuth.isLoggedIn);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function applyColorsToCSS(c = state.colors) {
+      const root = document.documentElement.style;
+      root.setProperty('--bg', c.bg);
+      root.setProperty('--panel', c.panel);
+      root.setProperty('--panel-2', c.panel2 || c.panel);
+      root.setProperty('--border', c.border || '#233558');
+      root.setProperty('--text', c.text);
+      root.setProperty('--accent', c.accent);
+      root.setProperty('--accent-2', c.accent2);
+      root.setProperty('--success', c.success);
+    }
+
+    function renderAll() {
+      applyColorsToCSS();
+      renderNavAndAdminBar();
+      renderHeaderAndHero();
+      renderFilters();
+      renderProducts();
+      updateCartBadge();
+    }
+
+    function renderNavAndAdminBar() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const nav = document.getElementById('navActions');
+      const bar = document.getElementById('adminModeBar');
+
+      if (isAdmin()) {
+        nav.innerHTML = `
+          <button class="btn btn-primary" onclick="openAdminModal()">لوحة التعديل والألوان</button>
+          <button class="btn btn-danger" onclick="logoutAdmin()">خروج الأدمن</button>
+          <button class="btn btn-ghost" onclick="openCartModal()">السلة <span class="badge" id="cartCount">${totalQty}</span></button>
+        `;
+        bar.innerHTML = `
+          <div class="admin-banner">
+            <span><strong>وضع الأدمن نشط:</strong> يمكنك الآن إضافة المنتجات، تعديل البيانات، وتغيير ألوان المتجر.</span>
+            <button class="btn btn-primary" onclick="openAdminModal()">فتح لوحة التعديل</button>
+          </div>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button class="btn btn-ghost" onclick="openAccountModal()">حسابي / أدمن (اختياري)</button>
+          <button class="btn btn-primary" onclick="openCartModal()">السلة <span class="badge" id="cartCount">${totalQty}</span></button>
+        `;
+        bar.innerHTML = '';
+      }
+    }
+
+    function renderHeaderAndHero() {
+      const s = state.settings;
+      document.title = `${s.storeName} | Marwan Technology`;
+      document.getElementById('storeNameDisplay').textContent = s.storeName;
+      document.getElementById('storeSubDisplay').textContent = s.storeSub;
+      document.getElementById('heroTitle').textContent = s.heroTitle;
+      document.getElementById('heroDesc').textContent = s.heroDesc;
+      document.getElementById('footerInfo').textContent =
+        `${s.storeName} — شحن مجاني للطلبات فوق ${s.freeShippingMin} ج.م • طلب مباشر بدون تسجيل إجباري`;
+    }
+
+    function renderFilters() {
+      const categories = ['الكل', 'كروت ميموري', 'فلاشات USB', 'فلاشات OTG', 'هاردات SSD'];
+      const capacities = ['الكل', '32GB', '64GB', '128GB', '256GB', '512GB', '1TB'];
+      const brands = ['الكل', ...new Set(state.products.map(p => p.brand))];
+
+      document.getElementById('categoryFilters').innerHTML =
+        '<span class="filter-label">نوع المنتج:</span>' +
+        categories.map(c => `<button class="chip ${!filters.hotOnly && filters.category === c ? 'active' : ''}" onclick="setFilter('category','${c}')">${c}</button>`).join('');
+
+      document.getElementById('capacityFilters').innerHTML =
+        '<span class="filter-label">السعة التخزينية:</span>' +
+        capacities.map(cap => `<button class="chip ${filters.capacity === cap ? 'active' : ''}" onclick="setFilter('capacity','${cap}')">${cap}</button>`).join('');
+
+      document.getElementById('brandFilters').innerHTML =
+        '<span class="filter-label">الماركة:</span>' +
+        brands.map(b => `<button class="chip ${filters.brand === b ? 'active' : ''}" onclick="setFilter('brand','${b}')">${b}</button>`).join('');
+    }
+
+    function setFilter(key, val) {
+      filters.hotOnly = false;
+      filters[key] = val;
+      renderFilters();
+      renderProducts();
+    }
+
+    function filterHotDeals() {
+      filters.hotOnly = !filters.hotOnly;
+      renderFilters();
+      renderProducts();
+      showToast(filters.hotOnly ? 'تم عرض العروض المميزة 🔥' : 'تم إلغاء فلتر العروض');
+    }
+
+    function renderProducts() {
+      const list = state.products.filter(p => {
+        if (filters.hotOnly && !p.hot) return false;
+        if (!filters.hotOnly && filters.category !== 'الكل' && p.category !== filters.category) return false;
+        if (filters.brand !== 'الكل' && p.brand !== filters.brand) return false;
+        if (filters.capacity !== 'الكل' && !p.variants.some(v => v.cap === filters.capacity)) return false;
+        if (filters.search.trim()) {
+          const q = filters.search.trim().toLowerCase();
+          const hay = `${p.name} ${p.brand} ${p.category} ${p.specs} ${p.variants.map(v => v.cap).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('productsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted);">لا توجد منتجات مطابقة للفلتر الحالي.</div>`;
+        return;
+      }
+
+      const showEditBtn = isAdmin();
+
+      grid.innerHTML = list.map(p => {
+        const activeCap = selectedVariants[p.id] && p.variants.some(v => v.cap === selectedVariants[p.id])
+          ? selectedVariants[p.id]
+          : p.variants[0].cap;
+        const activeVariant = p.variants.find(v => v.cap === activeCap) || p.variants[0];
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="brand-tag">${p.brand} • ${p.category}</span>
+                ${p.hot ? '<span class="hot-tag">🔥 عرض مميز</span>' : ''}
+              </div>
+
+              <div class="visual-box" style="margin:12px 0;">
+                <div class="visual-cap">${activeVariant.cap}</div>
+                <div class="visual-sub">${p.category}</div>
+              </div>
+
+              <h3>${p.name}</h3>
+              <p class="specs" style="margin:6px 0 10px;">${p.specs || ''}</p>
+
+              <div class="cap-options">
+                ${p.variants.map(v => `
+                  <button class="cap-btn ${v.cap === activeVariant.cap ? 'active' : ''}" onclick="selectVariant('${p.id}','${v.cap}')">
+                    ${v.cap}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="price-row" style="margin-bottom:10px;">
+                <div>
+                  <span class="price">${activeVariant.price} ج.م</span>
+                  ${p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : ''}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="addToCart('${p.id}','${activeVariant.cap}')">إضافة للسلة</button>
+                ${showEditBtn ? `<button class="btn btn-ghost" onclick="editProductById('${p.id}')">تعديل</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(prodId, cap) {
+      selectedVariants[prodId] = cap;
+      renderProducts();
+    }
+
+    function addToCart(prodId, cap) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p) return;
+      const v = p.variants.find(x => x.cap === cap) || p.variants[0];
+      const existing = state.cart.find(item => item.prodId === prodId && item.cap === v.cap);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          prodId: p.id,
+          name: p.name,
+          brand: p.brand,
+          cap: v.cap,
+          price: v.price,
+          qty: 1
+        });
+      }
+      saveState();
+      updateCartBadge();
+      showToast(`تمت إضافة ${p.name} (${v.cap}) إلى السلة`);
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById('cartCount');
+      if (badge) badge.textContent = totalQty;
+    }
+
+    function openCartModal() {
+      const prof = state.optionalProfile || {};
+      if (!document.getElementById('custName').value && prof.name) document.getElementById('custName').value = prof.name;
+      if (!document.getElementById('custPhone').value && prof.phone) document.getElementById('custPhone').value = prof.phone;
+      if (!document.getElementById('custAddress').value && prof.address) document.getElementById('custAddress').value = prof.address;
+      renderCartModal();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function renderCartModal() {
+      const box = document.getElementById('cartItemsContainer');
+      const sumBox = document.getElementById('cartSummary');
+      if (!state.cart.length) {
+        box.innerHTML = `<p style="color:var(--muted); padding:16px 0;">السلة فارغة حالياً.</p>`;
+        sumBox.textContent = '';
+        return;
+      }
+
+      box.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${item.brand} • السعة: ${item.cap} • السعر: ${item.price} ج.م</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-ghost" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="btn btn-ghost" onclick="changeQty(${idx}, 1)">+</button>
+            <button class="btn btn-danger" onclick="removeCartItem(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal >= state.settings.freeShippingMin ? 0 : state.settings.shippingCost;
+      sumBox.innerHTML = `
+        <div>إجمالي المنتجات: ${subtotal} ج.م</div>
+        <div>الشحن: ${shipping === 0 ? 'مجاني 🎉' : shipping + ' ج.م'}</div>
+        <div style="color:var(--accent-2); font-size:16px;">الإجمالي النهائي: ${subtotal + shipping} ج.م</div>
+      `;
+    }
+
+    function changeQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      saveState();
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function buildOrderSummaryText() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal >= state.settings.freeShippingMin ? 0 : state.settings.shippingCost;
+      const itemsText = state.cart.map(i => `• ${i.name} (${i.cap}) × ${i.qty} = ${i.price * i.qty} ج.م`).join('\n');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      return `طلب جديد - ${state.settings.storeName}\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n${notes ? 'ملاحظات: ' + notes + '\n' : ''}\nالمنتجات:\n${itemsText}\n\nالإجمالي النهائي: ${subtotal + shipping} ج.م`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!state.cart.length) {
+        showToast('أضف منتجاً واحداً على الأقل أولاً');
+        return;
+      }
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal >= state.settings.freeShippingMin ? 0 : state.settings.shippingCost;
+
+      const order = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleString('ar-EG'),
+        customer: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        notes: document.getElementById('custNotes').value.trim(),
+        items: [...state.cart],
+        total: subtotal + shipping
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      updateCartBadge();
+      renderCartModal();
+      closeModal('cartModal');
+      showToast(`تم تسجيل طلبك بنجاح برقم ${order.id}`);
+    }
+
+    function sendOrderWhatsApp() {
+      if (!state.cart.length) {
+        showToast('السلة فارغة');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال الاسم والهاتف والعنوان أولاً');
+        return;
+      }
+      const text = encodeURIComponent(buildOrderSummaryText());
+      const waNumber = (state.settings.whatsapp || '201000000000').replace(/\D/g, '');
+      window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+    }
+
+    function openAccountModal() {
+      const p = state.optionalProfile || {};
+      document.getElementById('profName').value = p.name || '';
+      document.getElementById('profPhone').value = p.phone || '';
+      document.getElementById('profAddress').value = p.address || '';
+      document.getElementById('adminUserInput').value = '';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('accountModal').classList.add('open');
+    }
+
+    function loginAdmin() {
+      const u = document.getElementById('adminUserInput').value.trim();
+      const p = document.getElementById('adminPassInput').value.trim();
+      if (u === state.adminAuth.username && p === state.adminAuth.password) {
+        state.adminAuth.isLoggedIn = true;
+        saveState();
+        closeModal('accountModal');
+        renderAll();
+        openAdminModal();
+        showToast('تم تسجيل دخول الأدمن وتفعيل أدوات التعديل');
+      } else {
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة');
+      }
+    }
+
+    function logoutAdmin() {
+      state.adminAuth.isLoggedIn = false;
+      saveState();
+      closeModal('adminModal');
+      renderAll();
+      showToast('تم تسجيل الخروج من حساب الأدمن');
+    }
+
+    function saveOptionalProfile() {
+      state.optionalProfile = {
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        address: document.getElementById('profAddress').value.trim()
+      };
+      saveState();
+      showToast('تم حفظ بياناتك الاختيارية');
+    }
+
+    function clearOptionalProfile() {
+      state.optionalProfile = { name: '', phone: '', address: '' };
+      document.getElementById('profName').value = '';
+      document.getElementById('profPhone').value = '';
+      document.getElementById('profAddress').value = '';
+      saveState();
+      showToast('تم مسح البيانات الاختيارية');
+    }
+
+    function openAdminModal() {
+      if (!isAdmin()) {
+        openAccountModal();
+        showToast('سجل دخول الأدمن أولاً للوصول لأدوات التعديل');
+        return;
+      }
+      fillColorInputs();
+      fillSettingsForm();
+      renderAdminProducts();
+      renderAdminOrders();
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function switchAdminTab(tabId, btn) {
+      ['tabProducts', 'tabColors', 'tabSettings', 'tabOrders', 'tabData'].forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function fillColorInputs() {
+      const c = state.colors;
+      document.getElementById('colBg').value = c.bg;
+      document.getElementById('colPanel').value = c.panel;
+      document.getElementById('colAccent').value = c.accent;
+      document.getElementById('colAccent2').value = c.accent2;
+      document.getElementById('colSuccess').value = c.success;
+      document.getElementById('colText').value = c.text;
+    }
+
+    function previewColors() {
+      applyColorsToCSS({
+        bg: document.getElementById('colBg').value,
+        panel: document.getElementById('colPanel').value,
+        panel2: document.getElementById('colPanel').value,
+        border: state.colors.border || '#233558',
+        accent: document.getElementById('colAccent').value,
+        accent2: document.getElementById('colAccent2').value,
+        success: document.getElementById('colSuccess').value,
+        text: document.getElementById('colText').value
+      });
+    }
+
+    function saveThemeColors() {
+      state.colors = {
+        ...state.colors,
+        bg: document.getElementById('colBg').value,
+        panel: document.getElementById('colPanel').value,
+        panel2: document.getElementById('colPanel').value,
+        accent: document.getElementById('colAccent').value,
+        accent2: document.getElementById('colAccent2').value,
+        success: document.getElementById('colSuccess').value,
+        text: document.getElementById('colText').value
+      };
+      saveState();
+      applyColorsToCSS();
+      showToast('تم حفظ وتطبيق ألوان المتجر');
+    }
+
+    function applyColorPreset(preset) {
+      const presets = {
+        ocean: { ...DEFAULT_COLORS },
+        emerald: {
+          bg: '#06130f',
+          panel: '#0c221b',
+          panel2: '#133228',
+          border: '#1f4d3e',
+          text: '#ecfdf5',
+          accent: '#10b981',
+          accent2: '#34d399',
+          success: '#22c55e'
+        },
+        amber: {
+          bg: '#120d06',
+          panel: '#1f160a',
+          panel2: '#2e210f',
+          border: '#4a3519',
+          text: '#fffbeb',
+          accent: '#f59e0b',
+          accent2: '#fbbf24',
+          success: '#10b981'
+        }
+      };
+      state.colors = { ...presets[preset] };
+      saveState();
+      fillColorInputs();
+      applyColorsToCSS();
+      showToast('تم تطبيق النمط اللوني وحفظه');
+    }
+
+    function parseVariantsInput(str) {
+      return str.split(',').map(part => {
+        const [cap, price] = part.split(':').map(x => x && x.trim());
+        return { cap: cap || '64GB', price: Number(price) || 100 };
+      }).filter(v => v.cap);
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const id = document.getElementById('editProdId').value || ('p_' + Date.now());
+      const variants = parseVariantsInput(document.getElementById('prodVariants').value);
+      const oldPriceVal = Number(document.getElementById('prodOldPrice').value);
+
+      const prodObj = {
+        id,
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        brand: document.getElementById('prodBrand').value.trim(),
+        specs: document.getElementById('prodSpecs').value.trim(),
+        variants: variants.length ? variants : [{ cap: '64GB', price: 250 }],
+        oldPrice: oldPriceVal > 0 ? oldPriceVal : null,
+        hot: document.getElementById('prodHot').checked
+      };
+
+      const idx = state.products.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        state.products[idx] = prodObj;
+        showToast('تم تحديث المنتج');
+      } else {
+        state.products.unshift(prodObj);
+        showToast('تمت إضافة المنتج الجديد');
+      }
+
+      saveState();
+      resetProductForm();
+      renderFilters();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function editProductById(id) {
+      if (!isAdmin()) return;
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openAdminModal();
+      switchAdminTab('tabProducts', document.querySelector('.tab-btn[data-tab="tabProducts"]'));
+      document.getElementById('editProdId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodBrand').value = p.brand;
+      document.getElementById('prodSpecs').value = p.specs || '';
+      document.getElementById('prodVariants').value = p.variants.map(v => `${v.cap}:${v.price}`).join(', ');
+      document.getElementById('prodOldPrice').value = p.oldPrice || '';
+      document.getElementById('prodHot').checked = Boolean(p.hot);
+    }
+
+    function deleteProduct(id) {
+      if (!isAdmin()) return;
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderFilters();
+      renderProducts();
+      renderAdminProducts();
+      showToast('تم حذف المنتج');
+    }
+
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProdId').value = '';
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('adminProductsList').innerHTML = state.products.map(p => `
+        <div class="admin-row">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${p.brand} • ${p.category} • ${p.variants.map(v => `${v.cap} (${v.price} ج.م)`).join(' / ')}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost" onclick="editProductById('${p.id}')">تعديل</button>
+            <button class="btn btn-danger" onclick="deleteProduct('${p.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function fillSettingsForm() {
+      const s = state.settings;
+      document.getElementById('cfgStoreName').value = s.storeName;
+      document.getElementById('cfgStoreSub').value = s.storeSub;
+      document.getElementById('cfgHeroTitle').value = s.heroTitle;
+      document.getElementById('cfgHeroDesc').value = s.heroDesc;
+      document.getElementById('cfgWhatsapp').value = s.whatsapp;
+      document.getElementById('cfgShipping').value = s.shippingCost;
+      document.getElementById('cfgFreeShippingMin').value = s.freeShippingMin;
+      document.getElementById('cfgAdminUser').value = state.adminAuth.username;
+      document.getElementById('cfgAdminPass').value = state.adminAuth.password;
+    }
+
+    function saveStoreSettings() {
+      state.settings = {
+        storeName: document.getElementById('cfgStoreName').value.trim() || 'مروان تكنولوجي',
+        storeSub: document.getElementById('cfgStoreSub').value.trim() || 'MARWAN TECHNOLOGY',
+        heroTitle: document.getElementById('cfgHeroTitle').value.trim(),
+        heroDesc: document.getElementById('cfgHeroDesc').value.trim(),
+        whatsapp: document.getElementById('cfgWhatsapp').value.trim(),
+        shippingCost: Number(document.getElementById('cfgShipping').value) || 0,
+        freeShippingMin: Number(document.getElementById('cfgFreeShippingMin').value) || 1500
+      };
+      const newUser = document.getElementById('cfgAdminUser').value.trim();
+      const newPass = document.getElementById('cfgAdminPass').value.trim();
+      if (newUser) state.adminAuth.username = newUser;
+      if (newPass) state.adminAuth.password = newPass;
+
+      saveState();
+      renderAll();
+      showToast('تم حفظ بيانات المتجر وحساب الأدمن');
+    }
+
+    function renderAdminOrders() {
+      document.getElementById('ordersCountBadge').textContent = state.orders.length;
+      const box = document.getElementById('adminOrdersList');
+      if (!state.orders.length) {
+        box.innerHTML = `<p style="color:var(--muted);">لا توجد طلبات مسجلة حتى الآن.</p>`;
+        return;
+      }
+      box.innerHTML = state.orders.map(o => `
+        <div class="admin-row">
+          <div>
+            <strong>${o.id}</strong> — ${o.customer} (${o.phone})
+            <div style="font-size:12px; color:var(--muted);">${o.address} • ${o.date}</div>
+            <div style="font-size:12px; margin-top:4px;">${o.items.map(i => `${i.name} [${i.cap}] ×${i.qty}`).join(' ، ')}</div>
+          </div>
+          <div style="font-weight:800; color:var(--success);">${o.total} ج.م</div>
+        </div>
+      `).join('');
+    }
+
+    function exportStoreJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'marwan-technology-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف JSON');
+    }
+
+    function importStoreJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = {
+            ...structuredClone(DEFAULT_STATE),
+            ...imported,
+            adminAuth: { ...DEFAULT_STATE.adminAuth, ...(imported.adminAuth || {}), isLoggedIn: true }
+          };
+          saveState();
+          renderAll();
+          fillColorInputs();
+          fillSettingsForm();
+          renderAdminProducts();
+          renderAdminOrders();
+          showToast('تم استيراد البيانات بنجاح');
+        } catch {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultStore() {
+      const keepLogin = isAdmin();
+      state = structuredClone(DEFAULT_STATE);
+      state.adminAuth.isLoggedIn = keepLogin;
+      saveState();
+      renderAll();
+      fillColorInputs();
+      fillSettingsForm();
+      renderAdminProducts();
+      renderAdminOrders();
+      showToast('تمت استعادة البيانات الافتراضية');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      filters.search = e.target.value;
+      renderProducts();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
